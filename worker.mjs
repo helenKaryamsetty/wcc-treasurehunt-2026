@@ -38,10 +38,12 @@ export default {
         body
       });
       if (!upstream.ok) {
+        console.error('Apps Script returned HTTP', upstream.status);
         return response('Registration service is unavailable.', 502);
       }
       const result = await upstream.json();
       if (result.result !== 'success' || result.paymentProofSaved !== true) {
+        console.error('Apps Script rejected the registration:', JSON.stringify(result));
         return response('Registration could not be saved. Please try again.', 502);
       }
       return Response.json({ result: 'success' });

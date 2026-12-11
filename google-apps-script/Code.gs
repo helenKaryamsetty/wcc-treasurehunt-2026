@@ -75,7 +75,7 @@ function doPost(e) {
         console.error('Could not remove incomplete registration row:', cleanupError);
       }
     }
-    return jsonOutput({ result: 'error', message: 'Registration could not be saved.' });
+    return jsonOutput({ result: 'error', message: 'Registration could not be saved.', detail: String(err && err.message || err) });
   } finally {
     if (lock.hasLock()) lock.releaseLock();
   }
