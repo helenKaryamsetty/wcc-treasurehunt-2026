@@ -14,17 +14,17 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
 
-## Deploying to Cloudflare Pages
+## Deploying to Cloudflare Workers
 
-This project deploys as a static Angular site. The Cloudflare Pages configuration is in `wrangler.toml`; it points to the browser output and does not deploy the Express SSR server.
+This project deploys as a static Angular site. The Cloudflare Workers configuration in `wrangler.toml` points to the browser output and does not deploy the Express SSR server.
 
-For a Git-connected Pages project, use these build settings:
+For a Git-connected Worker, use these build settings:
 
-- **Build command:** `npm run build:cloudflare`
-- **Build output directory:** `dist/wcc-treasurehunt-2026/browser`
+- **Build command:** `npm run build`
+- **Deploy command:** `npx wrangler deploy`
 - **Root directory:** `/`
 
-Connect the repository in Cloudflare Pages and trigger a deployment. The build script explicitly uses Angular's production configuration.
+Connect the repository to the Worker and trigger a deployment. The build uses Angular's production configuration by default.
 
 ## Running unit tests
 
