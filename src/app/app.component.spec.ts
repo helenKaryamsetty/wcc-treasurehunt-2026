@@ -43,4 +43,43 @@ describe('AppComponent', () => {
     phone.setValue('12345abc90');
     expect(phone.invalid).toBeTrue();
   });
+
+  it('requires a PNG or JPEG screenshot no larger than 2 MB', () => {
+    const app = TestBed.createComponent(AppComponent).componentInstance;
+    const screenshot = app.form.controls.screenshot;
+
+    expect(screenshot.invalid).toBeTrue();
+    screenshot.setValue(new File(['proof'], 'proof.png', { type: 'image/png' }));
+    expect(screenshot.valid).toBeTrue();
+    screenshot.setValue(new File(['proof'], 'proof.pdf', { type: 'application/pdf' }));
+    expect(screenshot.invalid).toBeTrue();
+    screenshot.setValue(new File([new Uint8Array(2 * 1024 * 1024 + 1)], 'big.png', { type: 'image/png' }));
+    expect(screenshot.invalid).toBeTrue();
+  });
+
+  it('does not submit without a screenshot', async () => {
+    const app = TestBed.createComponent(AppComponent).componentInstance;
+    const fetchSpy = spyOn(window, 'fetch');
+    app.form.patchValue({ name: 'Jane', phone: '1234567890', location: 'Town' });
+
+    await app.submit();
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(app.form.controls.screenshot.touched).toBeTrue();
+    expect(app.submitted).toBeFalse();
+  });
+
+  it('reports an error when the registration service does not save the submission', async () => {
+    const app = TestBed.createComponent(AppComponent).componentInstance;
+    spyOn(window, 'fetch').and.resolveTo(new Response('{}', { status: 502 }));
+    app.form.patchValue({
+      name: 'Jane', phone: '1234567890', location: 'Town',
+      screenshot: new File(['proof'], 'proof.png', { type: 'image/png' })
+    });
+
+    await app.submit();
+
+    expect(app.submitted).toBeFalse();
+    expect(app.error).toContain('could not save');
+  });
 });

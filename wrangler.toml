@@ -1,6 +1,12 @@
 name = "wcc-treasurehunt-2026"
 compatibility_date = "2026-12-11"
+main = "worker.mjs"
+
+[vars]
+SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyRDzQj51wHOBdvpAPEeG2gYqXLJaSynkvrPdA7N7wJJRqkDdaaZP_UTixfktLPhxB7/exec"
 
 [assets]
 directory = "./dist/wcc-treasurehunt-2026/browser"
 not_found_handling = "single-page-application"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]

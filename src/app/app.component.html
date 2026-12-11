@@ -70,7 +70,63 @@
           </label>
         </div>
 
-        @if (error) { <p class="err">{{ error }}</p> }
+        <section class="payment" aria-labelledby="pay-title">
+          <div class="pay-head">
+            <h2 id="pay-title">Registration fee</h2>
+            <span class="fee">₹150</span>
+          </div>
+          <p class="lead">Scan the QR or pay by bank transfer, then upload your payment screenshot.</p>
+          <div class="pay-body">
+            <figure class="qr">
+              <img src="assets/payment-qr.jpeg" alt="Payment QR code for Ben Komanapalli Ministries" />
+              <figcaption><a href="assets/payment-qr.jpeg" download="payment-qr.jpeg">Save QR code</a></figcaption>
+            </figure>
+            <dl class="bank-details">
+              <div><dt>Account name</dt><dd>Ben Komanapalli Ministries</dd></div>
+              <div><dt>Bank</dt><dd>Axis Bank</dd></div>
+              <div>
+                <dt>Account number</dt>
+                <dd>917020031955091
+                  <button type="button" class="copy" (click)="copy('917020031955091', 'account')"
+                    aria-label="Copy account number">{{ copied === 'account' ? 'Copied' : 'Copy' }}</button>
+                </dd>
+              </div>
+              <div>
+                <dt>IFSC code</dt>
+                <dd>UTIB0001798
+                  <button type="button" class="copy" (click)="copy('UTIB0001798', 'ifsc')"
+                    aria-label="Copy IFSC code">{{ copied === 'ifsc' ? 'Copied' : 'Copy' }}</button>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+
+        <div class="field">
+          <label class="drop">
+            <span>Payment screenshot <b>*</b></span>
+            <input class="sr" type="file" accept="image/png,image/jpeg" (change)="selectScreenshot($event)"
+              aria-describedby="screenshot-help screenshot-error" />
+            <div class="zone" [class.has-file]="fileName" [class.bad]="form.controls.screenshot.touched && form.controls.screenshot.invalid">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5m0 0-4 4m4-4 4 4M5 15v3.5c0 .8.7 1.5 1.5 1.5h11c.8 0 1.5-.7 1.5-1.5V15" /></svg>
+              <div class="zone-text">
+                @if (fileName) {
+                  <strong>{{ fileName }}</strong>
+                  <em>Tap to change</em>
+                } @else {
+                  <strong>Upload payment screenshot</strong>
+                  <em>PNG or JPEG, up to 2 MB</em>
+                }
+              </div>
+            </div>
+            <small id="screenshot-help" class="help">Shared only with the event organizers.</small>
+            @if (form.controls.screenshot.touched && form.controls.screenshot.invalid) {
+              <small id="screenshot-error">Please upload a PNG or JPEG screenshot up to 2 MB.</small>
+            }
+          </label>
+        </div>
+
+        @if (error) { <p class="err" role="alert">{{ error }}</p> }
 
         <button type="submit" [disabled]="submitting">
           {{ submitting ? 'SENDING…' : 'Save my place' }}
@@ -81,7 +137,7 @@
       <div class="success">
         <div class="big" aria-hidden="true">✓</div>
         <h2>You're in the hunt, {{ form.value.name }}!</h2>
-        <p>Your adventure awaits. We look forward to seeing you at the carnival.</p>
+        <p>Your registration and payment screenshot have been received. Your adventure awaits!</p>
         <button type="button" (click)="reset()">Register another player</button>
       </div>
     }
