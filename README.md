@@ -25,7 +25,7 @@ The Cloudflare Worker serves the Angular site and forwards registration requests
 3. Confirm the QR image in `public/assets/payment-qr.jpeg` works with a payment app and shows the intended payee before accepting payments.
 4. Deploy the Worker and test a registration with a real screenshot. The Worker refuses submissions until the new Apps Script version is live.
 
-The form accepts PNG or JPEG screenshots up to 2 MB. A screenshot is required, but the app does **not** verify that a payment was made; organizers must check the payment and screenshot themselves. The browser shrinks each screenshot to a JPEG up to 1200 px wide before sending it. Screenshot data is sent to Google Apps Script and stored in the spreadsheet.
+The form accepts PNG or JPEG screenshots up to 2 MB. A screenshot is required, but the app does **not** verify that a payment was made; organizers must check the payment and screenshot themselves. The form places no limit on a screenshot's width or height. Before sending, the browser converts it to a JPEG and, only if it is above about 0.9 megapixels (Google Sheets rejects larger images), scales it down proportionally. Screenshot data is sent to Google Apps Script and stored in the spreadsheet.
 
 To test the production build locally, use Node.js 20 or later, run `npm run build`, then `npx wrangler dev` and open `http://localhost:8787/`. Rebuild after changing the Angular app. The configured Apps Script still receives real submissions, so use a separate test deployment and spreadsheet for testing.
 

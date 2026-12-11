@@ -382,12 +382,13 @@ button.copy:hover:not(:disabled) {
   clip: rect(0 0 0 0);
 }
 
-.drop { position: relative; display: block; cursor: pointer; }
+.drop { position: relative; display: block; flex: 1; min-width: 0; cursor: pointer; }
 
 .zone {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
   padding: 14px;
   border: 1.5px dashed #c9bc9d;
   border-radius: 4px;

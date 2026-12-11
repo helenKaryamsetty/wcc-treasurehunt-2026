@@ -2,7 +2,9 @@ import { Component, inject } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 
 const MAX_SCREENSHOT_SIZE = 2 * 1024 * 1024;
-const SCREENSHOT_MAX_WIDTH = 1200;
+// Google Sheets rejects inserted images above ~1 million pixels, so any size is accepted
+// and only oversized ones are scaled down (aspect ratio kept) before upload.
+const SCREENSHOT_MAX_PIXELS = 900_000;
 
 function screenshotValidator(control: AbstractControl<File | null>): ValidationErrors | null {
   const file = control.value;
@@ -14,7 +16,7 @@ function screenshotValidator(control: AbstractControl<File | null>): ValidationE
 
 async function readScreenshot(file: File): Promise<string> {
   const bitmap = await createImageBitmap(file);
-  const scale = Math.min(1, SCREENSHOT_MAX_WIDTH / bitmap.width);
+  const scale = Math.min(1, Math.sqrt(SCREENSHOT_MAX_PIXELS / (bitmap.width * bitmap.height)));
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
